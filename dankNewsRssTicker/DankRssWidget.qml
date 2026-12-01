@@ -9,6 +9,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 DesktopPluginComponent {
     id: root
@@ -910,7 +911,7 @@ DesktopPluginComponent {
                         anchors.centerIn: parent
                         spacing: Theme.spacingXS
 
-                        DankIcon {
+                        DIcon {
                             name: parent.parent.allRead ? "remove_done" : "done_all"
                             size: 14
                             color: markAllArea.containsMouse ? Theme.primary : Theme.surfaceVariantText
@@ -950,7 +951,7 @@ DesktopPluginComponent {
                     radius: Theme.cornerRadius
                     color: manageArea.containsMouse ? Theme.withAlpha(Theme.primary, 0.15) : "transparent"
 
-                    DankIcon {
+                    DIcon {
                         anchors.centerIn: parent
                         name: "settings"
                         size: 16
@@ -1143,7 +1144,7 @@ DesktopPluginComponent {
 
                 Item { Layout.fillHeight: true }
 
-                DankIcon {
+                DIcon {
                     name: "rss_feed"
                     size: Theme.iconSize * 2
                     color: Theme.withAlpha(Theme.surfaceVariantText, 0.4)
@@ -1179,7 +1180,7 @@ DesktopPluginComponent {
 
                 Item { Layout.fillHeight: true }
 
-                DankIcon {   // [patch:ui] real animated spinner (was static text only)
+                DIcon {   // [patch:ui] real animated spinner (was static text only)
                     name: "progress_activity"
                     size: Theme.iconSize
                     color: Theme.surfaceVariantText

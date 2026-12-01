@@ -3,6 +3,7 @@ import Quickshell
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -148,7 +149,7 @@ PluginSettings {
         wrapMode: Text.WordWrap
     }
 
-    DankDropdown {
+    DDropdown {
         width: parent.width
         text: "Scrolling headlines"
         description: root.headlinesMode === "bar" ? "In the bar: this widget also has to be placed in a bar section (Bar → Widgets) to show up." : "Where the scrolling headline strip lives. It can only be in one place at a time."
@@ -166,7 +167,7 @@ PluginSettings {
         wrapMode: Text.WordWrap
     }
 
-    DankButton {
+    DButton {
         visible: root.headlinesMode === "bar" && !root.pillPlacedInBar
         text: "Open Bar → Widgets →"
         iconName: "open_in_new"
@@ -225,7 +226,7 @@ PluginSettings {
             }
         }
 
-        DankToggle {
+        DToggle {
             id: cardToggle
             anchors.verticalCenter: parent.verticalCenter
             enabled: root.headlinesMode !== "off" && root.hasDesktopInstance
@@ -243,7 +244,7 @@ PluginSettings {
         wrapMode: Text.WordWrap
     }
 
-    DankButton {
+    DButton {
         text: "Open Desktop Widgets →"
         iconName: "open_in_new"
         onClicked: Quickshell.execDetached(["dms", "ipc", "call", "settings", "openWith", "desktop_widgets"])

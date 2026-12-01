@@ -5,6 +5,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 // Bar-widget companion to dankNewsRssTicker: a scrolling marquee of the latest
 // headlines, read straight from the cache the desktop widget already writes
@@ -213,7 +214,7 @@ PluginComponent {
                 width: parent.width
                 implicitHeight: root.popoutHeight - pop.headerHeight - pop.detailsHeight - Theme.spacingXL
 
-                DankListView {
+                DListView {
                     anchors.fill: parent
                     clip: true
                     spacing: Theme.spacingXS

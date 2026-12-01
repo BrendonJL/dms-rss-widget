@@ -5,6 +5,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -141,7 +142,7 @@ PluginSettings {
         color: Theme.outlineVariant
     }
 
-    DankTabBar {
+    DTabBar {
         id: rssTabBar
         width: parent.width
         height: 48
@@ -321,7 +322,7 @@ PluginSettings {
                     color: Theme.surfaceVariantText
                 }
 
-                DankTextField {
+                DTextField {
                     id: nameField
                     width: parent.width
                     placeholderText: "e.g., Hacker News"
@@ -341,7 +342,7 @@ PluginSettings {
                     color: Theme.surfaceVariantText
                 }
 
-                DankTextField {
+                DTextField {
                     id: urlField
                     width: parent.width
                     placeholderText: "e.g., https://hnrss.org/newest"
@@ -354,7 +355,7 @@ PluginSettings {
             Row {
                 spacing: Theme.spacingM
 
-                DankButton {
+                DButton {
                     text: root.editingIndex === -1 ? "Add Feed" : "Update Feed"
                     iconName: root.editingIndex === -1 ? "add" : "save"
 
@@ -384,7 +385,7 @@ PluginSettings {
                     }
                 }
 
-                DankButton {
+                DButton {
                     text: "Cancel"
                     iconName: "close"
                     visible: root.editingIndex !== -1
@@ -450,7 +451,7 @@ PluginSettings {
                         anchors.margins: Theme.spacingM
                         spacing: Theme.spacingM
 
-                        DankIcon {
+                        DIcon {
                             name: "rss_feed"
                             size: 16
                             color: Theme.primary
@@ -483,7 +484,7 @@ PluginSettings {
                             width: 32; height: 32; radius: 16
                             color: editArea.containsMouse ? Theme.primary : "transparent"
 
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: "edit"
                                 size: 16
@@ -510,7 +511,7 @@ PluginSettings {
                             width: 32; height: 32; radius: 16
                             color: deleteArea.containsMouse ? Theme.error : "transparent"
 
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: "delete"
                                 size: 16
@@ -589,7 +590,7 @@ PluginSettings {
                 wrapMode: Text.WordWrap
             }
 
-            DankTextField {
+            DTextField {
                 id: opmlField
                 width: parent.width
                 placeholderText: "Paste OPML XML here..."
@@ -598,7 +599,7 @@ PluginSettings {
                 }
             }
 
-            DankButton {
+            DButton {
                 text: "Import Feeds"
                 iconName: "download"
                 onClicked: {
@@ -688,25 +689,25 @@ PluginSettings {
         width: parent.width
         spacing: Theme.spacingS
 
-        DankButton {
+        DButton {
             text: "NPR"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("NPR", "https://feeds.npr.org/1001/rss.xml")
         }
 
-        DankButton {
+        DButton {
             text: "NYT"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("NYT", "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml")
         }
 
-        DankButton {
+        DButton {
             text: "CNN"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("CNN", "http://rss.cnn.com/rss/cnn_topstories.rss")
         }
 
-        DankButton {
+        DButton {
             text: "ABC News"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("ABC News", "https://feeds.abcnews.com/abcnews/topstories")
@@ -726,31 +727,31 @@ PluginSettings {
         width: parent.width
         spacing: Theme.spacingS
 
-        DankButton {
+        DButton {
             text: "BBC World"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml")
         }
 
-        DankButton {
+        DButton {
             text: "Al Jazeera"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml")
         }
 
-        DankButton {
+        DButton {
             text: "The Guardian"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("The Guardian", "https://www.theguardian.com/world/rss")
         }
 
-        DankButton {
+        DButton {
             text: "Deutsche Welle"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("Deutsche Welle", "https://rss.dw.com/rdf/rss-en-all")
         }
 
-        DankButton {
+        DButton {
             text: "France 24"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("France 24", "https://www.france24.com/en/rss")
@@ -770,19 +771,19 @@ PluginSettings {
         width: parent.width
         spacing: Theme.spacingS
 
-        DankButton {
+        DButton {
             text: "CNBC"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664")
         }
 
-        DankButton {
+        DButton {
             text: "Yahoo Finance"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("Yahoo Finance", "https://finance.yahoo.com/news/rssindex")
         }
 
-        DankButton {
+        DButton {
             text: "MarketWatch"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("MarketWatch", "https://feeds.content.dowjones.io/public/rss/mw_topstories")
@@ -802,25 +803,25 @@ PluginSettings {
         width: parent.width
         spacing: Theme.spacingS
 
-        DankButton {
+        DButton {
             text: "CoinDesk"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("CoinDesk", "https://www.coindesk.com/arc/outboundfeeds/rss/")
         }
 
-        DankButton {
+        DButton {
             text: "Cointelegraph"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("Cointelegraph", "https://cointelegraph.com/rss")
         }
 
-        DankButton {
+        DButton {
             text: "Bitcoin Magazine"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("Bitcoin Magazine", "https://bitcoinmagazine.com/feed")
         }
 
-        DankButton {
+        DButton {
             text: "Decrypt"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("Decrypt", "https://decrypt.co/feed")
@@ -840,37 +841,37 @@ PluginSettings {
         width: parent.width
         spacing: Theme.spacingS
 
-        DankButton {
+        DButton {
             text: "Hacker News"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("Hacker News", "https://hnrss.org/newest")
         }
 
-        DankButton {
+        DButton {
             text: "Ars Technica"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("Ars Technica", "https://feeds.arstechnica.com/arstechnica/index")
         }
 
-        DankButton {
+        DButton {
             text: "The Verge"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("The Verge", "https://www.theverge.com/rss/index.xml")
         }
 
-        DankButton {
+        DButton {
             text: "Phoronix"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("Phoronix", "https://www.phoronix.com/rss.php")
         }
 
-        DankButton {
+        DButton {
             text: "9to5Linux"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("9to5Linux", "https://9to5linux.com/feed")
         }
 
-        DankButton {
+        DButton {
             text: "The Register"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("The Register", "https://www.theregister.com/headlines.atom")
@@ -890,67 +891,67 @@ PluginSettings {
         width: parent.width
         spacing: Theme.spacingS
 
-        DankButton {
+        DButton {
             text: "r/linux"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("r/linux", "https://www.reddit.com/r/linux/.rss")
         }
 
-        DankButton {
+        DButton {
             text: "r/niri"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("r/niri", "https://www.reddit.com/r/niri/.rss")
         }
 
-        DankButton {
+        DButton {
             text: "r/hyprland"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("r/hyprland", "https://www.reddit.com/r/hyprland/.rss")
         }
 
-        DankButton {
+        DButton {
             text: "r/fedora"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("r/fedora", "https://www.reddit.com/r/fedora/.rss")
         }
 
-        DankButton {
+        DButton {
             text: "r/archlinux"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("r/archlinux", "https://www.reddit.com/r/archlinux/.rss")
         }
 
-        DankButton {
+        DButton {
             text: "r/NixOS"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("r/NixOS", "https://www.reddit.com/r/NixOS/.rss")
         }
 
-        DankButton {
+        DButton {
             text: "r/Ubuntu"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("r/Ubuntu", "https://www.reddit.com/r/Ubuntu/.rss")
         }
 
-        DankButton {
+        DButton {
             text: "r/unixporn"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("r/unixporn", "https://www.reddit.com/r/unixporn/.rss")
         }
 
-        DankButton {
+        DButton {
             text: "r/wayland"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("r/wayland", "https://www.reddit.com/r/wayland/.rss")
         }
 
-        DankButton {
+        DButton {
             text: "r/linux_gaming"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("r/linux_gaming", "https://www.reddit.com/r/linux_gaming/.rss")
         }
 
-        DankButton {
+        DButton {
             text: "r/Bitcoin"
             iconName: "add"
             onClicked: tabGeneral.addPresetFeed("r/Bitcoin", "https://www.reddit.com/r/Bitcoin/.rss")
@@ -1118,7 +1119,7 @@ PluginSettings {
         wrapMode: Text.WordWrap
     }
 
-    DankButton {
+    DButton {
         text: "Open ‘Dank News RSS & Ticker Pill’ settings →"
         iconName: "open_in_new"
         onClicked: Quickshell.execDetached(["dms", "ipc", "call", "settings", "openWith", "plugins"])
@@ -1161,7 +1162,7 @@ PluginSettings {
             width: parent.width - 34
             spacing: Theme.spacingM
 
-    DankDropdown {
+    DDropdown {
         width: parent.width
         text: "Scrolling headlines"
         description: root.headlinesMode === "bar" ? "In the bar: add the ‘Dank News RSS & Ticker Pill’ widget to a bar section (Bar → Widgets) if you don’t see it yet." : "Where the scrolling headline strip lives. It can only be in one place at a time."
@@ -1179,7 +1180,7 @@ PluginSettings {
         wrapMode: Text.WordWrap
     }
 
-    DankButton {
+    DButton {
         visible: root.headlinesMode === "bar" && !root.pillPlacedInBar
         text: "Open Bar → Widgets →"
         iconName: "open_in_new"
@@ -1211,7 +1212,7 @@ PluginSettings {
             }
         }
 
-        DankToggle {
+        DToggle {
             id: cardToggle
             anchors.verticalCenter: parent.verticalCenter
             enabled: root.headlinesMode !== "off"
@@ -1487,7 +1488,7 @@ PluginSettings {
             color: Theme.surfaceVariantText
             wrapMode: Text.WordWrap
         }
-        DankTextField {
+        DTextField {
             id: sepField
             width: parent.width
             maximumLength: 3
@@ -1524,7 +1525,7 @@ PluginSettings {
 
         Repeater {
             model: tickerSettingsGroup.settingItems
-            delegate: DankActionButton {
+            delegate: DActionButton {
                 required property var modelData
                 anchors.right: tickerSettingsGroup.right
                 y: modelData ? modelData.y + (modelData.height - height) / 2 : 0
@@ -1538,7 +1539,7 @@ PluginSettings {
         }
     }   // end tickerSettingsGroup Item
 
-    DankButton {
+    DButton {
         text: "Reset ticker bar to defaults"
         iconName: "restart_alt"
         onClicked: tickerSettingsGroup.resetAll()
