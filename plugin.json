@@ -11,7 +11,7 @@
   "component": "./DankRssWidget.qml",
   "settings": "./DankRssWidgetSettings.qml",
   "icon": "rss_feed",
-  "requires_dms": ">=1.2.0",
+  "requires_dms": ">=2.0.0",
   "permissions": [
     "settings_read",
     "settings_write"

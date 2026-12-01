@@ -14,13 +14,14 @@ import QtQuick.Layouts
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 import "KeyMap.js" as KeyMap
 import "ExportProvider.js" as ExportProvider
 import "HtmlExtract.js" as HtmlExtract
 import "FeedParser.js" as FeedParser
 import "Palette.js" as Palette
 
-DankFloatingWindow {
+DFloatingWindow {
     id: root
 
     // Theme.iconSize* are fixed pixels; inline icons follow the font scale
@@ -710,7 +711,7 @@ DankFloatingWindow {
                     Layout.fillWidth: true
                 }
 
-                DankActionButton {
+                DActionButton {
                     activeFocusOnTab: false
                     // A digest doesn't have an id to summarise -- it already
                     // is one.
@@ -728,7 +729,7 @@ DankFloatingWindow {
                     Accessible.onPressAction: root.summaryRequested(root.itemId)
                 }
 
-                DankActionButton {
+                DActionButton {
                     activeFocusOnTab: false
                     visible: root.digestMode
                     enabled: !root.digestLoading
@@ -741,7 +742,7 @@ DankFloatingWindow {
                     Accessible.onPressAction: root.digestRequested()
                 }
 
-                DankActionButton {
+                DActionButton {
                     activeFocusOnTab: false
                     iconName: "content_copy"
                     iconSize: Theme.iconSize - 4
@@ -752,7 +753,7 @@ DankFloatingWindow {
                     Accessible.onPressAction: root.copyBody()
                 }
 
-                DankActionButton {
+                DActionButton {
                     activeFocusOnTab: false
                     visible: windowControls.canMaximize
                     iconName: root.maximized ? "fullscreen_exit" : "fullscreen"
@@ -764,7 +765,7 @@ DankFloatingWindow {
                     Accessible.onPressAction: windowControls.tryToggleMaximize()
                 }
 
-                DankActionButton {
+                DActionButton {
                     activeFocusOnTab: false
                     iconName: "close"
                     iconSize: Theme.iconSize - 4
@@ -786,7 +787,7 @@ DankFloatingWindow {
             }
         }
 
-        DankFlickable {
+        DFlickable {
             id: bodyFlickable
             anchors.left: parent.left
             anchors.right: parent.right
@@ -852,7 +853,7 @@ DankFloatingWindow {
                             Layout.fillWidth: true
                             spacing: Theme.spacingXS
 
-                            DankIcon {
+                            DIcon {
                                 name: root.digestError !== "" ? "error" : "auto_awesome"
                                 size: root.smallIconSize
                                 color: root.digestError !== "" ? root.roleColours.error : root.roleColours.surfaceVariantText
@@ -908,7 +909,7 @@ DankFloatingWindow {
                             Layout.fillWidth: true
                             spacing: Theme.spacingXS
 
-                            DankIcon {
+                            DIcon {
                                 name: root.summaryError !== "" ? "error" : "auto_awesome"
                                 size: root.smallIconSize
                                 color: root.summaryError !== "" ? root.roleColours.error : root.roleColours.surfaceVariantText
@@ -950,7 +951,7 @@ DankFloatingWindow {
                     visible: !root.digestMode && root.summaryOnly && root.link !== ""
                     implicitHeight: loadFullButton.implicitHeight + Theme.spacingM
 
-                    DankButton {
+                    DButton {
                         id: loadFullButton
                         anchors.horizontalCenter: parent.horizontalCenter
                         y: Theme.spacingM

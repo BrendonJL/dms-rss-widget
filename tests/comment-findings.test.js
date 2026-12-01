@@ -132,8 +132,8 @@ describe("functions QML calls but Node never imports", () => {
 
 // The widget deliberately has NO Tab stops. Tab moves Qt focus outside
 // keyboardScope, after which its Keys.onPressed receives nothing and j/k go
-// dead with no way back but a click -- and DankActionButton additionally
-// consumes Space/Return/Enter (see DankCommon/Widgets/DankActionButton.qml),
+// dead with no way back but a click -- and DActionButton additionally
+// consumes Space/Return/Enter (see DCommon/Widgets/DActionButton.qml),
 // the very keys that select and open an item.
 //
 // That makes "someone adds a button without activeFocusOnTab: false" a
@@ -144,7 +144,7 @@ describe("no Tab stops in the widget", () => {
     var lines = src.split("\n");
 
     // Types that are focusable by Tab unless told otherwise.
-    var TABBABLE = /^\s*(DankActionButton|DankTextField|DankToggle|DankButton|DankDropdown|DankRefreshButton)\s*\{/;
+    var TABBABLE = /^\s*(DActionButton|DTextField|DToggle|DButton|DDropdown|DRefreshButton)\s*\{/;
 
     lines.forEach(function (line, i) {
         if (!TABBABLE.test(line))
@@ -164,7 +164,7 @@ describe("no Tab stops in the widget", () => {
             assert.ok(found,
                 type + " at DankRssWidget.qml:" + (i + 1) + " is a Tab stop.\n" +
                 "  Add `activeFocusOnTab: false`. Tab focus escapes keyboardScope, " +
-                "which kills j/k with no way back, and DankActionButton eats " +
+                "which kills j/k with no way back, and DActionButton eats " +
                 "Space/Return/Enter. Reach controls with the mouse, or with " +
                 "m/s/Space on the cursor row.");
         });
