@@ -6,6 +6,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 import "FeedParser.js" as FeedParser
 import "ReaderState.js" as ReaderState
 import "Backends.js" as Backends
@@ -485,7 +486,7 @@ PluginSettings {
             color: root.roleColours.surfaceVariantText
         }
 
-        DankTextField {
+        DTextField {
             id: credentialsFileField
             width: parent.width
             placeholderText: "~/secrets/miniflux.env"
@@ -521,10 +522,10 @@ PluginSettings {
     // ─── Miniflux Connection (miniflux mode only) ───
     // Whole section is gated on sourceMode, so the `visible:` that used to
     // sit on every single child here now sits once, on the section itself --
-    // DankCollapsibleSection is a plain Column child at this level, so it
+    // DCollapsibleSection is a plain Column child at this level, so it
     // still needs its own `width: parent.width` (Layout.fillWidth does
     // nothing inside the outer plain Column PluginSettings reparents into).
-    DankCollapsibleSection {
+    DCollapsibleSection {
         width: parent.width
         visible: sourceModeSetting.value === "miniflux"
         title: "Miniflux Connection"
@@ -540,7 +541,7 @@ PluginSettings {
                 color: root.roleColours.surfaceVariantText
             }
 
-            DankTextField {
+            DTextField {
                 id: minifluxUrlField
                 width: parent.width
                 placeholderText: "https://miniflux.example.com"
@@ -565,7 +566,7 @@ PluginSettings {
 
             // The token is never logged and never appears in a toast -- it is
             // only ever read back into a curl -H argv element.
-            DankTextField {
+            DTextField {
                 id: minifluxTokenField
                 width: parent.width
                 placeholderText: "Your Miniflux API token"
@@ -605,7 +606,7 @@ PluginSettings {
             Layout.fillWidth: true
             spacing: Theme.spacingM
 
-            DankButton {
+            DButton {
                 text: "Test Connection"
                 iconName: "wifi_tethering"
                 onClicked: {
@@ -631,7 +632,7 @@ PluginSettings {
                 }
             }
 
-            DankButton {
+            DButton {
                 text: "Force Refresh"
                 iconName: "refresh"
                 onClicked: root.saveValue("lastRefreshRequest", Date.now())
@@ -648,7 +649,7 @@ PluginSettings {
     // makes the two mutually exclusive, so nothing is gained by combining
     // them, and keeping them apart avoids a section whose title would have
     // to describe two different credential forms at once.
-    DankCollapsibleSection {
+    DCollapsibleSection {
         width: parent.width
         visible: sourceModeSetting.value === "greader"
         title: "Google Reader Connection"
@@ -664,7 +665,7 @@ PluginSettings {
                 color: root.roleColours.surfaceVariantText
             }
 
-            DankTextField {
+            DTextField {
                 id: greaderUrlField
                 width: parent.width
                 placeholderText: "https://miniflux.example.com"
@@ -699,7 +700,7 @@ PluginSettings {
                 wrapMode: Text.WordWrap
             }
 
-            DankTextField {
+            DTextField {
                 id: greaderUsernameField
                 width: parent.width
                 placeholderText: "Google Reader integration username"
@@ -740,7 +741,7 @@ PluginSettings {
             // Never logged and never appears in a toast -- it is only ever read
             // back into a curl --data-urlencode argv element (see
             // testGreaderConnection below), matching the token's own handling.
-            DankTextField {
+            DTextField {
                 id: greaderPasswordField
                 width: parent.width
                 placeholderText: "Google Reader integration password"
@@ -764,7 +765,7 @@ PluginSettings {
             Layout.fillWidth: true
             spacing: Theme.spacingM
 
-            DankButton {
+            DButton {
                 text: "Test Connection"
                 iconName: "wifi_tethering"
                 onClicked: root.testGreaderConnection(greaderUrlField.text.trim().replace(/\/$/, ""), root.resolvedCredential("greaderUsername", greaderUsernameField.text.trim()), root.resolvedCredential("greaderPassword", greaderPasswordField.text.trim()))
@@ -781,7 +782,7 @@ PluginSettings {
     // export is independent of sourceMode, so this section always shows
     // (its own fields stay individually gated on the export folder / preset,
     // per the comments below).
-    DankCollapsibleSection {
+    DCollapsibleSection {
         width: parent.width
         title: "Notes Export"
         // Left as content rather than folded into `description` -- it's
@@ -835,7 +836,7 @@ PluginSettings {
                 return id;
             }
 
-            DankDropdown {
+            DDropdown {
                 width: parent.width
                 text: "Open After Export"
                 description: "Pick a starting point, then edit the Command field below to match your setup."
@@ -873,7 +874,7 @@ PluginSettings {
                 wrapMode: Text.WordWrap
             }
 
-            DankTextField {
+            DTextField {
                 id: exportRootField
                 width: parent.width
                 placeholderText: "/home/you/notes  or  Inbox"
@@ -910,7 +911,7 @@ PluginSettings {
                 wrapMode: Text.WordWrap
             }
 
-            DankTextField {
+            DTextField {
                 id: exportVaultField
                 width: parent.width
                 placeholderText: "My Vault"
@@ -941,7 +942,7 @@ PluginSettings {
                 wrapMode: Text.WordWrap
             }
 
-            DankTextField {
+            DTextField {
                 id: exportOpenCommandField
                 width: parent.width
                 placeholderText: "code {path}"
@@ -972,7 +973,7 @@ PluginSettings {
                 wrapMode: Text.WordWrap
             }
 
-            DankTextField {
+            DTextField {
                 id: exportTemplateField
                 width: parent.width
                 placeholderText: "{title}.md"
@@ -1003,7 +1004,7 @@ PluginSettings {
                 wrapMode: Text.WordWrap
             }
 
-            DankTextField {
+            DTextField {
                 id: exportTagsField
                 width: parent.width
                 placeholderText: "reading, rss"
@@ -1076,7 +1077,7 @@ PluginSettings {
                 wrapMode: Text.WordWrap
             }
 
-            DankTextField {
+            DTextField {
                 id: attachmentDirField
                 width: parent.width
                 placeholderText: "attachments"
@@ -1088,10 +1089,10 @@ PluginSettings {
                 }
             }
         }
-    } // end Notes Export DankCollapsibleSection
+    } // end Notes Export DCollapsibleSection
 
     // ─── Refresh Settings (always visible) ───
-    DankCollapsibleSection {
+    DCollapsibleSection {
         width: parent.width
         title: "Refresh Settings"
         expanded: false
@@ -1211,7 +1212,7 @@ PluginSettings {
             description: "Click feed items to open them in your browser"
             defaultValue: true
         }
-    } // end Refresh Settings DankCollapsibleSection
+    } // end Refresh Settings DCollapsibleSection
 
     // ─── Feed Management ───
     // Covers BOTH the read-only server-side subscription snapshot (Miniflux,
@@ -1278,7 +1279,7 @@ PluginSettings {
                     width: minifluxFeedsColumn.width
                     spacing: Theme.spacingS
 
-                    DankIcon {
+                    DIcon {
                         name: "rss_feed"
                         size: root.smallIconSize
                         color: root.roleColours.primary
@@ -1353,7 +1354,7 @@ PluginSettings {
                     color: root.roleColours.surfaceVariantText
                 }
 
-                DankTextField {
+                DTextField {
                     id: nameField
                     width: parent.width
                     placeholderText: "e.g., Hacker News"
@@ -1389,7 +1390,7 @@ PluginSettings {
                     wrapMode: Text.WordWrap
                 }
 
-                DankTextField {
+                DTextField {
                     id: intervalField
                     width: parent.width
                     placeholderText: "Follows the global interval"
@@ -1410,7 +1411,7 @@ PluginSettings {
                     color: root.roleColours.surfaceVariantText
                 }
 
-                DankTextField {
+                DTextField {
                     id: urlField
                     width: parent.width
                     placeholderText: "e.g., https://hnrss.org/newest"
@@ -1434,14 +1435,14 @@ PluginSettings {
             Row {
                 spacing: Theme.spacingM
 
-                DankButton {
+                DButton {
                     text: root.editingIndex === -1 ? "Add Feed" : "Update Feed"
                     iconName: root.editingIndex === -1 ? "add" : "save"
 
                     onClicked: root.commitFeedForm()
                 }
 
-                DankButton {
+                DButton {
                     text: "Cancel"
                     iconName: "close"
                     visible: root.editingIndex !== -1
@@ -1496,7 +1497,7 @@ PluginSettings {
                 width: parent.width
                 spacing: Theme.spacingM
 
-                DankTextField {
+                DTextField {
                     id: discoverySiteField
                     width: parent.width - findFeedButton.width - Theme.spacingM
                     placeholderText: "e.g., https://example.com"
@@ -1506,7 +1507,7 @@ PluginSettings {
                     }
                 }
 
-                DankButton {
+                DButton {
                     id: findFeedButton
                     text: "Find Feed"
                     iconName: "search"
@@ -1555,7 +1556,7 @@ PluginSettings {
                         width: discoveryColumn.width
                         spacing: Theme.spacingS
 
-                        DankIcon {
+                        DIcon {
                             name: "rss_feed"
                             size: root.smallIconSize
                             color: root.roleColours.primary
@@ -1583,7 +1584,7 @@ PluginSettings {
                             }
                         }
 
-                        DankButton {
+                        DButton {
                             text: "Add"
                             iconName: "add"
                             onClicked: {
@@ -1645,7 +1646,7 @@ PluginSettings {
                         anchors.margins: Theme.spacingM
                         spacing: Theme.spacingM
 
-                        DankIcon {
+                        DIcon {
                             name: "rss_feed"
                             size: Theme.iconSizeSmall
                             color: root.roleColours.primary
@@ -1678,14 +1679,14 @@ PluginSettings {
 
                                 property var feedStatus: root.statusForUrl(modelData.url)
 
-                                DankIcon {
+                                DIcon {
                                     visible: parent.feedStatus !== null && parent.feedStatus.state === "ok"
                                     name: "check_circle"
                                     size: root.tinyIconSize
                                     color: root.roleColours.success
                                 }
 
-                                DankIcon {
+                                DIcon {
                                     visible: parent.feedStatus !== null && (parent.feedStatus.state === "error" || parent.feedStatus.state === "timeout")
                                     name: "error"
                                     size: root.tinyIconSize
@@ -1724,7 +1725,7 @@ PluginSettings {
                             }
                         }
 
-                        DankToggle {
+                        DToggle {
                             // State belongs in Accessible.checked, not folded
                             // into the name -- a screen reader announces
                             // checked state itself, so putting it in the name
@@ -1754,7 +1755,7 @@ PluginSettings {
                             opacity: enabled ? 1.0 : 0.35
                             color: enabled && moveUpArea.containsMouse ? root.roleColours.primary : "transparent"
 
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: "arrow_upward"
                                 size: Theme.iconSizeSmall
@@ -1794,7 +1795,7 @@ PluginSettings {
                             opacity: enabled ? 1.0 : 0.35
                             color: enabled && moveDownArea.containsMouse ? root.roleColours.primary : "transparent"
 
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: "arrow_downward"
                                 size: Theme.iconSizeSmall
@@ -1831,7 +1832,7 @@ PluginSettings {
                             Accessible.name: "Edit " + (modelData.name || "feed")
                             Accessible.onPressAction: editArea.clicked(null)
 
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: "edit"
                                 size: Theme.iconSizeSmall
@@ -1864,7 +1865,7 @@ PluginSettings {
                             Accessible.name: "Delete " + (modelData.name || "feed")
                             Accessible.onPressAction: deleteArea.clicked(null)
 
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: "delete"
                                 size: Theme.iconSizeSmall
@@ -1952,7 +1953,7 @@ PluginSettings {
                 wrapMode: Text.WordWrap
             }
 
-            DankTextField {
+            DTextField {
                 id: opmlField
                 width: parent.width
                 placeholderText: "Paste OPML XML here..."
@@ -1962,7 +1963,7 @@ PluginSettings {
                 }
             }
 
-            DankButton {
+            DButton {
                 text: "Import Feeds"
                 iconName: "download"
                 onClicked: {
@@ -2024,7 +2025,7 @@ PluginSettings {
                 wrapMode: Text.WordWrap
             }
 
-            DankTextField {
+            DTextField {
                 id: opmlExportPathField
                 width: parent.width
                 placeholderText: "/home/you/notes/feeds.opml"
@@ -2036,7 +2037,7 @@ PluginSettings {
                 }
             }
 
-            DankButton {
+            DButton {
                 text: "Export OPML"
                 iconName: "upload"
                 onClicked: {
@@ -2137,19 +2138,19 @@ PluginSettings {
             width: parent.width
             spacing: Theme.spacingS
 
-            DankButton {
+            DButton {
                 text: "AP News"
                 iconName: "add"
                 onClicked: addPresetFeed("AP News", "https://rsshub.app/apnews/topics/apf-topnews")
             }
 
-            DankButton {
+            DButton {
                 text: "NPR"
                 iconName: "add"
                 onClicked: addPresetFeed("NPR", "https://feeds.npr.org/1001/rss.xml")
             }
 
-            DankButton {
+            DButton {
                 text: "Reuters"
                 iconName: "add"
                 onClicked: addPresetFeed("Reuters", "https://rsshub.app/reuters/world")
@@ -2168,19 +2169,19 @@ PluginSettings {
             width: parent.width
             spacing: Theme.spacingS
 
-            DankButton {
+            DButton {
                 text: "BBC World"
                 iconName: "add"
                 onClicked: addPresetFeed("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml")
             }
 
-            DankButton {
+            DButton {
                 text: "Al Jazeera"
                 iconName: "add"
                 onClicked: addPresetFeed("Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml")
             }
 
-            DankButton {
+            DButton {
                 text: "The Guardian"
                 iconName: "add"
                 onClicked: addPresetFeed("The Guardian", "https://www.theguardian.com/world/rss")
@@ -2199,19 +2200,19 @@ PluginSettings {
             width: parent.width
             spacing: Theme.spacingS
 
-            DankButton {
+            DButton {
                 text: "Hacker News"
                 iconName: "add"
                 onClicked: addPresetFeed("Hacker News", "https://hnrss.org/newest")
             }
 
-            DankButton {
+            DButton {
                 text: "Ars Technica"
                 iconName: "add"
                 onClicked: addPresetFeed("Ars Technica", "https://feeds.arstechnica.com/arstechnica/index")
             }
 
-            DankButton {
+            DButton {
                 text: "The Verge"
                 iconName: "add"
                 onClicked: addPresetFeed("The Verge", "https://www.theverge.com/rss/index.xml")
@@ -2230,43 +2231,43 @@ PluginSettings {
             width: parent.width
             spacing: Theme.spacingS
 
-            DankButton {
+            DButton {
                 text: "r/linux"
                 iconName: "add"
                 onClicked: addPresetFeed("r/linux", "https://www.reddit.com/r/linux/.rss")
             }
 
-            DankButton {
+            DButton {
                 text: "r/niri"
                 iconName: "add"
                 onClicked: addPresetFeed("r/niri", "https://www.reddit.com/r/niri/.rss")
             }
 
-            DankButton {
+            DButton {
                 text: "r/hyprland"
                 iconName: "add"
                 onClicked: addPresetFeed("r/hyprland", "https://www.reddit.com/r/hyprland/.rss")
             }
 
-            DankButton {
+            DButton {
                 text: "r/fedora"
                 iconName: "add"
                 onClicked: addPresetFeed("r/fedora", "https://www.reddit.com/r/fedora/.rss")
             }
 
-            DankButton {
+            DButton {
                 text: "r/archlinux"
                 iconName: "add"
                 onClicked: addPresetFeed("r/archlinux", "https://www.reddit.com/r/archlinux/.rss")
             }
 
-            DankButton {
+            DButton {
                 text: "r/NixOS"
                 iconName: "add"
                 onClicked: addPresetFeed("r/NixOS", "https://www.reddit.com/r/NixOS/.rss")
             }
 
-            DankButton {
+            DButton {
                 text: "r/Ubuntu"
                 iconName: "add"
                 onClicked: addPresetFeed("r/Ubuntu", "https://www.reddit.com/r/Ubuntu/.rss")
@@ -2275,7 +2276,7 @@ PluginSettings {
     } // end Quick Add Column
 
     // ─── Appearance Settings ───
-    DankCollapsibleSection {
+    DCollapsibleSection {
         width: parent.width
         title: "Appearance"
         expanded: false
@@ -2355,10 +2356,10 @@ PluginSettings {
             ]
             defaultValue: "primary"
         }
-    } // end Appearance DankCollapsibleSection
+    } // end Appearance DCollapsibleSection
 
     // ─── Reader ───
-    DankCollapsibleSection {
+    DCollapsibleSection {
         width: parent.width
         title: "Reader"
         expanded: false
@@ -2381,7 +2382,7 @@ PluginSettings {
                 wrapMode: Text.WordWrap
             }
 
-            DankTextField {
+            DTextField {
                 id: readerFontFamilyField
                 activeFocusOnTab: false
                 width: parent.width
@@ -2394,7 +2395,7 @@ PluginSettings {
                 }
             }
         }
-    } // end Reader DankCollapsibleSection
+    } // end Reader DCollapsibleSection
 
     // ─── AI Summaries ───
     // The design doc wanted this toggle per-instance, but this plugin has
@@ -2406,7 +2407,7 @@ PluginSettings {
     // gated on the section itself -- the toggle that enables it lives inside
     // and must stay visible even when AI Summaries is off, so every OTHER
     // field in here keeps its own visible: aiEnabledSetting.value instead.
-    DankCollapsibleSection {
+    DCollapsibleSection {
         width: parent.width
         title: "AI Summaries"
         expanded: false
@@ -2476,7 +2477,7 @@ PluginSettings {
                 color: root.roleColours.surfaceVariantText
             }
 
-            DankTextField {
+            DTextField {
                 id: aiBaseUrlField
                 width: parent.width
                 // Seeded with the RESOLVED url, not a placeholder that merely
@@ -2512,7 +2513,7 @@ PluginSettings {
                 wrapMode: Text.WordWrap
             }
 
-            DankTextField {
+            DTextField {
                 id: aiModelField
                 width: parent.width
                 placeholderText: "e.g., qwen3:8b"
@@ -2546,7 +2547,7 @@ PluginSettings {
 
             // Never logged and never appears in a toast, matching the Miniflux
             // token and Google Reader password fields above.
-            DankTextField {
+            DTextField {
                 id: aiApiKeyField
                 width: parent.width
                 placeholderText: "Optional"
@@ -2591,7 +2592,7 @@ PluginSettings {
                 wrapMode: Text.WordWrap
             }
 
-            DankTextField {
+            DTextField {
                 id: aiEmbedModelField
                 width: parent.width
                 // Seeded with the RESOLVED value (typed, else the preset's
@@ -2615,7 +2616,7 @@ PluginSettings {
             visible: aiEnabledSetting.value
             spacing: Theme.spacingM
 
-            DankButton {
+            DButton {
                 text: "Test Connection"
                 iconName: "wifi_tethering"
                 onClicked: {
@@ -2680,14 +2681,14 @@ PluginSettings {
                 }
             }
         }
-    } // end AI Summaries DankCollapsibleSection
+    } // end AI Summaries DCollapsibleSection
 
     // ─── Interest Ranking ───
     // Off by default, deliberately: it silently reorders the widget away from
     // a plain, predictable reverse-chronological feed. It therefore needs "a
     // visible reason and an obvious way back"; the description text below IS
     // that way back, so keep it.
-    DankCollapsibleSection {
+    DCollapsibleSection {
         width: parent.width
         title: "Interest Ranking"
         expanded: false
@@ -2712,7 +2713,7 @@ PluginSettings {
             maximum: 100
             unit: "%"
         }
-    } // end Interest Ranking DankCollapsibleSection
+    } // end Interest Ranking DCollapsibleSection
 
     // ─── Colour Theme ───
     // See Palette.js's header: a matugen-generated theme has no reason to
@@ -2720,7 +2721,7 @@ PluginSettings {
     // (error/success) for users with colour-vision deficiency. These presets
     // fix that. Deliberately does NOT restyle anything else in this panel;
     // this file only owns the one setting plus its own preview swatches.
-    DankCollapsibleSection {
+    DCollapsibleSection {
         width: parent.width
         title: "Colour Theme"
         expanded: false
@@ -2822,7 +2823,7 @@ PluginSettings {
                 }
             }
         }
-    } // end Colour Theme DankCollapsibleSection
+    } // end Colour Theme DCollapsibleSection
 
     // Custom colours. Only the three roles that actually carry meaning are
     // offered -- primary, error and success. Exposing all thirteen would be a
@@ -2863,7 +2864,7 @@ PluginSettings {
     // is therefore entirely a property of the player you choose, and the only
     // useful thing the settings panel can do is say so.
 
-    DankCollapsibleSection {
+    DCollapsibleSection {
         width: parent.width
         title: "Podcast Audio"
         description: "Which player handles an episode when you press p."
@@ -2886,7 +2887,7 @@ PluginSettings {
                 wrapMode: Text.WordWrap
             }
 
-            DankTextField {
+            DTextField {
                 id: audioPlayerField
                 width: parent.width
                 placeholderText: "mpv"
@@ -2910,7 +2911,7 @@ PluginSettings {
     // separate rule language: whatever you already know from the widget's
     // own search box works here unchanged. That explanation is one line, so
     // it moved into `description` instead of staying a separate StyledText.
-    DankCollapsibleSection {
+    DCollapsibleSection {
         width: parent.width
         title: "Notification Rules"
         description: "Get notified when an item matches a query, using the SAME search syntax as the widget's search box."
@@ -2920,7 +2921,7 @@ PluginSettings {
             Layout.fillWidth: true
             spacing: Theme.spacingM
 
-            DankTextField {
+            DTextField {
                 id: newRuleQueryField
                 width: parent.width - addRuleButton.width - Theme.spacingM
                 placeholderText: "e.g., kernel OR security"
@@ -2930,7 +2931,7 @@ PluginSettings {
                 }
             }
 
-            DankButton {
+            DButton {
                 id: addRuleButton
                 text: "Add Rule"
                 iconName: "add"
@@ -2967,7 +2968,7 @@ PluginSettings {
                     width: parent.width
                     spacing: Theme.spacingS
 
-                    DankIcon {
+                    DIcon {
                         name: "notifications"
                         size: root.smallIconSize
                         color: root.roleColours.primary
@@ -2990,7 +2991,7 @@ PluginSettings {
                         Accessible.name: "Delete notification rule " + (modelData.query || "")
                         Accessible.onPressAction: deleteRuleArea.clicked(null)
 
-                        DankIcon {
+                        DIcon {
                             anchors.centerIn: parent
                             name: "delete"
                             size: root.smallIconSize
@@ -3021,5 +3022,5 @@ PluginSettings {
                 visible: root.loadValue("notificationRules", []).length === 0
             }
         }
-    } // end Notification Rules DankCollapsibleSection
+    } // end Notification Rules DCollapsibleSection
 }

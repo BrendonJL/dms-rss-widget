@@ -7,6 +7,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 import "FeedParser.js" as FeedParser
 import "ReaderState.js" as ReaderState
 import "Backends.js" as Backends
@@ -3002,7 +3003,7 @@ DesktopPluginComponent {
                     Layout.fillWidth: true
                     spacing: Theme.spacingXS
 
-                    DankIcon {
+                    DIcon {
                         name: "rss_feed"
                         size: Theme.iconSizeSmall
                         color: root.roleColours.primary
@@ -3036,7 +3037,7 @@ DesktopPluginComponent {
                             anchors.centerIn: parent
                             spacing: Theme.spacingXXS
 
-                            DankIcon {
+                            DIcon {
                                 name: "error_outline"
                                 size: root.smallIconSize
                                 color: root.roleColours.error
@@ -3058,18 +3059,18 @@ DesktopPluginComponent {
                         }
                     }
 
-                    DankSpinner {
+                    DSpinner {
                         visible: root.isLoading
                         running: root.isLoading
                         size: root.smallIconSize
                         color: root.roleColours.primary
                     }
 
-                    DankActionButton {
+                    DActionButton {
                         // No Tab stops anywhere in this widget. Tab moves Qt
                         // focus outside keyboardScope, after which its
                         // Keys.onPressed receives nothing and j/k go dead with
-                        // no way back but a click -- and DankActionButton
+                        // no way back but a click -- and DActionButton
                         // additionally consumes Space/Return/Enter, the very
                         // keys that select and open. One cursor only: j/k
                         // moves it, "/" reaches search, Esc leaves.
@@ -3118,7 +3119,7 @@ DesktopPluginComponent {
             Component {
                 id: searchToggleComponent
 
-                DankActionButton {
+                DActionButton {
                     activeFocusOnTab: false
                     iconName: root.searchActive ? "search_off" : "search"
                     iconSize: root.smallIconSize
@@ -3278,7 +3279,7 @@ DesktopPluginComponent {
                         anchors.centerIn: parent
                         spacing: Theme.spacingXS
 
-                        DankIcon {
+                        DIcon {
                             name: markAllRect.allRead ? "remove_done" : "done_all"
                             size: root.smallIconSize
                             color: markAllArea.containsMouse ? root.roleColours.primary : root.roleColours.surfaceVariantText
@@ -3346,7 +3347,7 @@ DesktopPluginComponent {
                         anchors.centerIn: parent
                         spacing: Theme.spacingXS
 
-                        DankIcon {
+                        DIcon {
                             name: "star"
                             size: root.smallIconSize
                             color: saveArea.containsMouse ? root.roleColours.primary : root.roleColours.surfaceVariantText
@@ -3389,7 +3390,7 @@ DesktopPluginComponent {
                         anchors.centerIn: parent
                         spacing: Theme.spacingXS
 
-                        DankIcon {
+                        DIcon {
                             name: "note_add"
                             size: root.smallIconSize
                             color: exportArea.containsMouse ? root.roleColours.primary : root.roleColours.surfaceVariantText
@@ -3433,7 +3434,7 @@ DesktopPluginComponent {
                         anchors.centerIn: parent
                         spacing: Theme.spacingXS
 
-                        DankIcon {
+                        DIcon {
                             name: root.selectedAllRead ? "mark_email_unread" : "mark_email_read"
                             size: root.smallIconSize
                             color: markReadArea.containsMouse ? root.roleColours.primary : root.roleColours.surfaceVariantText
@@ -3472,7 +3473,7 @@ DesktopPluginComponent {
 
                 // Clear selection — icon-only always (never needs a label; "X"
                 // reads as "clear" without text at any width).
-                DankActionButton {
+                DActionButton {
                     activeFocusOnTab: false
                     iconName: "close"
                     iconSize: root.smallIconSize
@@ -3488,7 +3489,7 @@ DesktopPluginComponent {
             }
 
             // --- Search row (revealed by the header's search toggle) ---
-            DankTextField {
+            DTextField {
                     activeFocusOnTab: false
                 id: searchField
                 Layout.fillWidth: true
@@ -3692,7 +3693,7 @@ DesktopPluginComponent {
 
                             // Leading: selection checkbox. Never opens a link,
                             // never touches read state.
-                            DankActionButton {
+                            DActionButton {
                                 iconName: itemDelegate.isSelected ? "check_box" : "check_box_outline_blank"
                                 iconSize: root.smallIconSize
                                 buttonSize: itemDelegate.controlSize
@@ -3818,7 +3819,7 @@ DesktopPluginComponent {
                             // hittable -- never disable the subtree via
                             // `enabled: <opacity expr>`, that's what broke the
                             // bookmark button before.
-                            DankActionButton {
+                            DActionButton {
                                 iconName: itemDelegate.isRead ? "mark_email_read" : "mark_email_unread"
                                 iconSize: root.smallIconSize
                                 buttonSize: itemDelegate.controlSize
@@ -3828,10 +3829,10 @@ DesktopPluginComponent {
                                 enabled: true
                                 // activeFocusOnTab: false (here and on the
                                 // other two row controls) is a deliberate
-                                // fallback, not an oversight. DankActionButton
+                                // fallback, not an oversight. DActionButton
                                 // defaults activeFocusOnTab to true and also
                                 // consumes Space/Return/Enter itself
-                                // (DankCommon/Widgets/DankActionButton.qml),
+                                // (DCommon/Widgets/DActionButton.qml),
                                 // so letting Tab land on these would create a
                                 // second, DIFFERENT cursor concept from
                                 // keyboardIndex/j-k -- and Tab's focus chain
@@ -3869,7 +3870,7 @@ DesktopPluginComponent {
                             // binding it to the opacity expression disables the
                             // whole subtree for input whenever idle, leaving the
                             // button unclickable until hovered.
-                            DankActionButton {
+                            DActionButton {
                                 iconName: itemDelegate.isBookmarked ? "star" : "star_border"
                                 iconSize: root.smallIconSize
                                 buttonSize: itemDelegate.controlSize
@@ -3895,7 +3896,7 @@ DesktopPluginComponent {
                             // Trailing #3: open in the reader window. Never
                             // touches read/bookmark state itself -- viewItem()
                             // does the read-marking, same as the "v" key.
-                            DankActionButton {
+                            DActionButton {
                                 iconName: "menu_book"
                                 iconSize: root.smallIconSize
                                 buttonSize: itemDelegate.controlSize
@@ -3933,7 +3934,7 @@ DesktopPluginComponent {
                     Layout.fillHeight: true
                 }
 
-                DankIcon {
+                DIcon {
                     name: {
                         // The widget asks the backend whether its config is
                         // usable, never which backend it is. `reason` is
@@ -4025,7 +4026,7 @@ DesktopPluginComponent {
                     Layout.fillHeight: true
                 }
 
-                DankSpinner {
+                DSpinner {
                     running: root.isLoading
                     size: Theme.iconSize
                     color: root.roleColours.primary
@@ -4086,7 +4087,7 @@ DesktopPluginComponent {
                         Layout.fillWidth: true
                     }
 
-                    DankActionButton {
+                    DActionButton {
                         activeFocusOnTab: false
                         iconName: "close"
                         iconSize: root.smallIconSize
@@ -4136,7 +4137,7 @@ DesktopPluginComponent {
                                     Repeater {
                                         model: modelData.keys
 
-                                        DankKeycap {
+                                        DKeycap {
                                             text: modelData
                                         }
                                     }
